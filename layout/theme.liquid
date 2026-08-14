@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page_title }}</title>
+  {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta name="theme-color" content="#eee7fb">
+
+  {%- comment -%}
+    Preconnect kept from the prototype (Google Fonts). In production this
+    should move to Shopify-hosted font files via `font_picker` settings +
+    `{{ settings.type_body_font | font_face }}` instead of a third-party
+    font request — flagged in docs/build-notes.md as a Core Web Vitals fix,
+    not implemented here since it touches config/settings_schema.json
+    typography settings beyond the five required sections.
+  {%- endcomment -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  {{ 'critical.css' | asset_url | stylesheet_tag }}
+
+  {{ content_for_header }}
+</head>
+<body>
+  <a class="skip-to-content" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+
+  {%- comment -%}
+    Nav/footer are explicitly "bonus" per the assignment scope — this build
+    uses Dawn's stock header/footer sections unmodified rather than
+    reimplementing the prototype's custom `.navpill`/glass nav, so the
+    review can focus on the five required sections. Swapping these two
+    lines for a custom header/footer section is the main remaining gap;
+    see docs/build-notes.md.
+  {%- endcomment -%}
+  {%- sections 'header-group' -%}
+
+  <main id="MainContent" role="main">
+    {{ content_for_layout }}
+  </main>
+
+  {%- sections 'footer-group' -%}
+
+  <script>
+    window.Shopify = window.Shopify || {};
+    window.Shopify.routes = window.Shopify.routes || { root: '/' };
+    window.PurelaneStrings = {
+      adding: {{ 'products.product.adding' | t | json }},
+      added: {{ 'products.product.added' | t | json }},
+      error: {{ 'products.product.add_error' | t | json }}
+    };
+  </script>
+  {{ 'theme.js' | asset_url | script_tag }}
+</body>
+</html>

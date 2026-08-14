@@ -1,0 +1,58 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "badge-1": { "type": "badge", "settings": { "label": "Plant powered" } },
+        "badge-2": { "type": "badge", "settings": { "label": "Kids & pet safe" } },
+        "badge-3": { "type": "badge", "settings": { "label": "Zero harsh chem" } },
+        "stage-1": {
+          "type": "stage_product",
+          "settings": { "label": "Single bottle", "price": 200, "compare_price": 299, "savings_label": "33% off" }
+        }
+      },
+      "block_order": ["badge-1", "badge-2", "badge-3", "stage-1"],
+      "settings": {
+        "heading": "<p>Clean That Lasts</p>",
+        "subheading": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it.",
+        "primary_cta_text": "Shop now",
+        "primary_cta_link": "#shop",
+        "secondary_cta_text": "How it works",
+        "secondary_cta_link": "#how"
+      }
+    },
+    "reviews": {
+      "type": "reviews-rail",
+      "settings": {
+        "kicker": "That's what they said",
+        "rating_summary": "4.8 from 8,000+ reviews",
+        "homes_summary": "Loved by 12 lakh+ homes"
+      }
+    },
+    "combos": {
+      "type": "combos",
+      "settings": {
+        "kicker": "Pre-built to save you money",
+        "heading": "Best selling combos",
+        "subheading": "Swipe through the boxes people order most. Each one is already priced below buying the same products on their own.",
+        "rail_note": "Tapping \"Shop bundle\" opens the bundle picker with these products already added. You can still swap anything before you pay."
+      }
+    },
+    "bundles": {
+      "type": "bundles",
+      "settings": {
+        "kicker": "Build your bundle",
+        "heading": "One box. Every room.",
+        "subheading": "Mix and match across kitchen, laundry, home and skin. One flat price, no code needed, free shipping either way."
+      }
+    },
+    "shop": {
+      "type": "shop-grid",
+      "settings": {
+        "kicker": "Bestsellers",
+        "heading": "Loved by 30,000 homes"
+      }
+    }
+  },
+  "order": ["hero", "reviews", "combos", "bundles", "shop"]
+}
