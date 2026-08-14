@@ -1468,52 +1468,52 @@
     ]
   },
   {
-    "name": "Colors",
+    "name": "Purelane: Colors",
     "settings": [
       {
         "type": "color",
-        "id": "color_ink",
+        "id": "purelane_color_ink",
         "label": "Background (ink)",
         "default": "#17102b"
       },
       {
         "type": "color",
-        "id": "color_brand",
+        "id": "purelane_color_brand",
         "label": "Brand",
         "default": "#4b3a8f"
       },
       {
         "type": "color",
-        "id": "color_accent",
+        "id": "purelane_color_accent",
         "label": "Accent",
         "default": "#f0a03c"
       },
       {
         "type": "color",
-        "id": "color_paper",
+        "id": "purelane_color_paper",
         "label": "Text on dark",
         "default": "#ece6f7"
       },
       {
         "type": "color",
-        "id": "color_surface",
+        "id": "purelane_color_surface",
         "label": "Surface / headings",
         "default": "#faf7fd"
       }
     ]
   },
   {
-    "name": "Typography",
+    "name": "Purelane: Typography",
     "settings": [
       {
         "type": "font_picker",
-        "id": "type_heading_font",
+        "id": "purelane_type_heading_font",
         "label": "Heading font",
         "default": "outfit_n8"
       },
       {
         "type": "font_picker",
-        "id": "type_body_font",
+        "id": "purelane_type_body_font",
         "label": "Body font",
         "default": "inter_n4"
       }

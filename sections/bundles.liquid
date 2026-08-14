@@ -44,8 +44,9 @@
             {%- endif -%}
 
             {%- if block.settings.bullets != blank -%}
-              <ul>
-                {%- for line in block.settings.bullets | newline_to_br | split: '<br />' -%}
+  {%- assign bullet_lines = block.settings.bullets | newline_to_br | split: '<br />' -%}
+  <ul>
+    {%- for line in bullet_lines -%}
                   {%- assign trimmed = line | strip -%}
                   {%- if trimmed != blank -%}
                     <li>{%- render 'icon-arrow' -%}{{ trimmed }}</li>
