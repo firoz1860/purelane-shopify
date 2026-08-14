@@ -1,0 +1,105 @@
+{%- comment -%}
+  sections/bundles.liquid  →  #bundles
+  Ported from the "BUNDLES" tiers grid. Each tier is a block so a merchant
+  can run a 2-tier or 4-tier promo without touching code.
+{%- endcomment -%}
+
+<section class="sec bundles" id="bundles" data-section-type="bundles">
+  <div class="wrap">
+    <div class="glass sec-pad rv" style="margin-bottom:16px">
+      <div class="panel-head" style="margin-bottom:0">
+        {%- if section.settings.kicker != blank -%}
+          <span class="kicker">{{ section.settings.kicker }}</span>
+        {%- endif -%}
+        <h2 class="d2" style="margin-top:12px">{{ section.settings.heading }}</h2>
+        {%- if section.settings.subheading != blank -%}
+          <p class="lede" style="margin:0 auto">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- assign tier_blocks = section.blocks | where: 'type', 'tier' -%}
+    {%- if tier_blocks.size > 0 -%}
+      <div class="tiers">
+        {%- for block in tier_blocks -%}
+          <article class="glass tier{% if block.settings.featured %} best{% endif %} rv{% if forloop.index > 1 %} rv-d{{ forloop.index0 }}{% endif %}" {{ block.shopify_attributes }}>
+            {%- if block.settings.tag != blank -%}<span class="tag">{{ block.settings.tag }}</span>{%- endif -%}
+
+            {%- assign tier_products = block.settings.products -%}
+            {%- if tier_products.size > 0 -%}
+              <div class="tierpix{% if tier_products.size >= 5 %} five{% endif %}" aria-hidden="true">
+                {%- for product in tier_products limit: 5 -%}
+                  {%- render 'responsive-image', image: product.featured_image, alt: product.title, sizes: '80px', class: 'pimg' -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+
+            <div class="qty">{{ block.settings.product_count }}<small>{{ 'sections.bundles.products' | t }}</small></div>
+            <div class="price">
+              {{ block.settings.price | money }}
+              {%- if block.settings.compare_price > 0 -%} <s>{{ block.settings.compare_price | money }}</s>{%- endif -%}
+            </div>
+            {%- if block.settings.per_product_note != blank -%}
+              <p class="body-s" style="font-size:12px">{{ block.settings.per_product_note }}</p>
+            {%- endif -%}
+
+            {%- if block.settings.bullets != blank -%}
+              <ul>
+                {%- for line in block.settings.bullets | newline_to_br | split: '<br />' -%}
+                  {%- assign trimmed = line | strip -%}
+                  {%- if trimmed != blank -%}
+                    <li>{%- render 'icon-arrow' -%}{{ trimmed }}</li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+
+            <a class="btn {% if block.settings.featured %}btn-primary{% else %}btn-ghost{% endif %}" href="{{ block.settings.cta_link | default: '#shop' }}">
+              {{ block.settings.cta_text | default: 'sections.bundles.cta_default' | t }}
+              {%- if block.settings.featured -%}{%- render 'icon-arrow' -%}{%- endif -%}
+            </a>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  {{ 'section-bundles.css' | asset_url | stylesheet_tag }}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Bundle tiers",
+  "tag": "section",
+  "class": "bundles-section",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Eyebrow text", "default": "Build your bundle" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "One box. Every room." },
+    { "type": "textarea", "id": "subheading", "label": "Subheading" }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Tier",
+      "settings": [
+        { "type": "text", "id": "tag", "label": "Tag", "default": "Starter" },
+        { "type": "product_list", "id": "products", "label": "Products shown in tier graphic", "limit": 5 },
+        { "type": "number", "id": "product_count", "label": "Product count shown", "default": 2 },
+        { "type": "number", "id": "price", "label": "Price" },
+        { "type": "number", "id": "compare_price", "label": "Compare-at price" },
+        { "type": "text", "id": "per_product_note", "label": "Per-product note", "default": "Flat ₹174 per product" },
+        { "type": "textarea", "id": "bullets", "label": "Feature bullets", "info": "One per line." },
+        { "type": "checkbox", "id": "featured", "label": "Highlight as most popular", "default": false },
+        { "type": "text", "id": "cta_text", "label": "Button text", "default": "Build this box" },
+        { "type": "url", "id": "cta_link", "label": "Button link" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    { "name": "Bundle tiers", "blocks": [{ "type": "tier" }, { "type": "tier" }, { "type": "tier" }] }
+  ]
+}
+{% endschema %}
