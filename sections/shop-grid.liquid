@@ -14,12 +14,12 @@
 
 <section class="sec shop-grid" id="shop" data-section-type="shop-grid">
   <div class="wrap">
-    <div class="panel-head rv">
+    <div class="panel-head">
       {%- if section.settings.kicker != blank -%}
-        <span class="kicker">{{ section.settings.kicker }}</span>
+        <span class="kicker rv rv-d1">{{ section.settings.kicker }}</span>
       {%- endif -%}
-      <h2 class="d2" style="margin-top:12px">{{ section.settings.heading }}</h2>
-      <div class="rule">
+      <h2 class="d2 rv rv-d2" style="margin-top:12px">{{ section.settings.heading }}</h2>
+      <div class="rule rv rv-d3">
         <i></i>
         {%- render 'icon-leaf' -%}
         <i></i>

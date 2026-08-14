@@ -16,12 +16,12 @@
 
 <section class="sec revband" id="reviews" data-section-type="reviews-rail">
   <div class="wrap">
-    <div class="revhead rv">
+    <div class="revhead">
       {%- if section.settings.kicker != blank -%}
-        <span class="kicker">{{ section.settings.kicker }}</span>
+        <span class="kicker rv rv-d1">{{ section.settings.kicker }}</span>
       {%- endif -%}
       {%- if section.settings.rating_summary != blank -%}
-        <span class="agg">
+        <span class="agg rv rv-d2">
           <span class="st" aria-hidden="true">
             {%- for i in (1..5) -%}{%- render 'icon-star' -%}{%- endfor -%}
           </span>
@@ -29,7 +29,7 @@
         </span>
       {%- endif -%}
       {%- if section.settings.homes_summary != blank -%}
-        <span class="agg">{{ section.settings.homes_summary }}</span>
+        <span class="agg rv rv-d3">{{ section.settings.homes_summary }}</span>
       {%- endif -%}
     </div>
   </div>
