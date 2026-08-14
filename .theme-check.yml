@@ -1,0 +1,15 @@
+extends: :theme
+root: .
+
+ImgLazyLoading:
+  enabled: true
+RemoteAsset:
+  enabled: true
+UnusedAssign:
+  enabled: true
+LiquidTag:
+  enabled: true
+MissingTemplate:
+  enabled: true
+TranslationKeyExists:
+  enabled: true

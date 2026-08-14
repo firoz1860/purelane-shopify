@@ -1,0 +1,35 @@
+name: Deploy Preview Theme
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Shopify CLI
+        run: npm install -g @shopify/cli @shopify/theme
+
+      - name: Push unpublished preview theme
+        id: push
+        env:
+          SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_CLI_THEME_TOKEN }}
+          SHOPIFY_FLAG_STORE: ${{ secrets.SHOPIFY_DEV_STORE }}
+        run: |
+          shopify theme push --unpublished --json > push-output.json
+          PREVIEW_URL=$(node -e "console.log(JSON.parse(require('fs').readFileSync('push-output.json')).theme.preview_url)")
+          echo "preview_url=$PREVIEW_URL" >> "$GITHUB_OUTPUT"
+
+      - name: Comment preview link on PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `Preview theme pushed: ${{ steps.push.outputs.preview_url }}`
+            })
