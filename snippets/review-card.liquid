@@ -1,0 +1,29 @@
+{%- comment -%}
+  review-card.liquid
+  Ported from .rcard in purelane-homepage.html.
+
+  Accepts:
+    review: a metaobject entry of type "purelane_review" with fields:
+      rating (number), title (single_line_text), quote (multi_line_text),
+      author (single_line_text), product_label (single_line_text)
+    Reads directly from a reviews-app metafield instead, if the merchant's
+    store already has a reviews app connected — swap the field lookups in
+    sections/reviews-rail.liquid, this snippet's contract stays the same.
+{%- endcomment -%}
+
+<article class="glass-2 rcard">
+  <div class="st" aria-hidden="true">
+    {%- for i in (1..5) -%}
+      {%- if i <= review.rating.value -%}{%- render 'icon-star' -%}{%- endif -%}
+    {%- endfor -%}
+  </div>
+  <h5>{{ review.title.value }}</h5>
+  <p>{{ review.quote.value }}</p>
+  <div class="who">
+    {%- render 'icon-arrow' -%}
+    <b>{{ review.author.value }}</b>
+    {%- if review.product_label.value != blank -%}
+      <span>&middot; {{ review.product_label.value }}</span>
+    {%- endif -%}
+  </div>
+</article>

@@ -1,0 +1,27 @@
+/*
+  section-reviews-rail.css
+  Auto-scrolling review marquee. Ported from .revband/.revrail/.rcard.
+  The marquee track is duplicated in Liquid (not CSS) so it still reads
+  correctly to assistive tech and doesn't rely on `content: attr()` tricks;
+  see snippets/review-card.liquid and section-reviews-rail.js for the
+  duplication + pause-on-focus behaviour.
+*/
+/* ---------- REVIEW MARQUEE (below hero) ---------- */
+.revband{padding:var(--sec-y) 0}
+.revhead{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;margin-bottom:14px}
+.revhead .agg{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-2)}
+.revhead .agg b{font-family:'Outfit',sans-serif;font-size:16px;color:var(--accent);letter-spacing:0}
+.revhead .st{color:var(--accent);font-size:12px;letter-spacing:.16em}
+.revrail{overflow:hidden;position:relative;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.revtrack{display:flex;gap:12px;width:max-content;animation:marq 52s linear infinite}
+.revrail:hover .revtrack,.revrail:focus-within .revtrack{animation-play-state:paused}
+@keyframes marq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.rcard{flex:0 0 auto;width:284px;padding:15px 17px;border-radius:18px}
+.rcard .st{color:var(--accent);font-size:10.5px;letter-spacing:.2em;margin-bottom:9px}
+.rcard h5{font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--surface);margin-bottom:7px}
+.rcard p{font-size:12.6px;color:var(--paper-2);line-height:1.52;margin-bottom:11px}
+.rcard .who{display:flex;align-items:center;gap:7px;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--paper-3)}
+.rcard .who b{color:var(--surface);font-weight:700}
+.rcard .who svg{width:12px;height:12px;color:var(--accent);flex:0 0 auto}
