@@ -1,0 +1,43 @@
+/*
+  component-card.css
+  Shared "product card" visual used by the shop grid, and reused (with
+  minor structural wrappers) by combos and bundle tiers. Ported from
+  .shelf / .card in purelane-homepage.html. This is the single source of
+  card styling — snippets/product-card.liquid, snippets/bundle-card.liquid
+  and snippets/combo-card.liquid all render into these classes rather than
+  each defining their own card look.
+*/
+/* ---------- SHELF ---------- */
+.shelf{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:860px){.shelf{grid-template-columns:repeat(4,1fr)}}
+.card{padding:16px;display:flex;flex-direction:column;transition:.4s var(--ease)}
+.card:hover{transform:translateY(-5px)}
+.card .shot{height:150px;border-radius:14px;margin-bottom:14px;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(236,230,247,.12),rgba(75,58,143,.2));border:1px solid rgba(236,230,247,.14)}
+.card .shot svg{height:122px;width:auto}
+.card .pill{position:absolute;top:9px;left:9px;font-size:8.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  padding:4px 9px;border-radius:999px;background:rgba(23,16,43,.6);border:1px solid rgba(240,160,60,.32);color:var(--accent)}
+.card h4{font-family:'Outfit',sans-serif;font-size:13.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--surface);line-height:1.2;margin-bottom:7px}
+.card .rate{font-size:11.5px;color:var(--paper-2);margin-bottom:10px;display:flex;align-items:center;gap:5px}
+.card .rate b{color:var(--accent);font-weight:700}
+.card .pr{margin-top:auto;display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.card .pr strong{font-family:'Outfit',sans-serif;font-size:18px;color:var(--surface);font-weight:700}
+.card .pr s{font-size:12px;color:var(--paper-3)}
+.card .pr em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+.card .btn{width:100%;justify-content:center}
+/* empty / sold-out states not present in the original prototype, added for
+   production data coverage: at least one seeded product is sold out and one
+   has no image, both of which must render without breaking the grid */
+.card.is-sold-out .shot::after{
+  content:attr(data-sold-out-label);
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:rgba(23,16,43,.66);
+  font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--surface);
+}
+.card.is-sold-out .btn{opacity:.5;pointer-events:none}
+.card .shot img{width:100%;height:100%;object-fit:contain}
+.card .shot .placeholder-mark{opacity:.35}
+.card h4.is-long-title{
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
