@@ -1,0 +1,10 @@
+/*
+  section-shop-grid.css
+  Scoped grid + panel-head wrapper for the shop/bestsellers section.
+  Card visuals live in purelane-component-card.css (shared), this file only owns
+  layout: the grid itself and the section-local heading block.
+*/
+.shop-grid .panel-head{text-align:center;margin-bottom:26px}
+.shop-grid .panel-head .rule{margin:0 auto;justify-content:center;max-width:240px}
+.shop-grid .shelf{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:860px){.shop-grid .shelf{grid-template-columns:repeat(4,1fr)}}
