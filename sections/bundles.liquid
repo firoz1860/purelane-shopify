@@ -44,7 +44,7 @@
             {%- endif -%}
 
             {%- if block.settings.bullets != blank -%}
-  {%- assign bullet_lines = block.settings.bullets | newline_to_br | split: '<br />' -%}
+  {%- assign bullet_lines = block.settings.bullets | split: '\n' -%}
   <ul>
     {%- for line in bullet_lines -%}
                   {%- assign trimmed = line | strip -%}
