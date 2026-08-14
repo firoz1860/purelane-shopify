@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: []
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Run Lighthouse CI against preview theme
         uses: treosh/lighthouse-ci-action@v11
