@@ -1,0 +1,40 @@
+{%- comment -%}
+  responsive-image.liquid
+  Renders a Shopify product/media image with a real `srcset` and explicit
+  width/height (prevents layout shift / protects CLS), or falls back to a
+  themed placeholder mark when the product has no image — the prototype's
+  hand-drawn SVG bottles become this file's job, not hardcoded per-product
+  art, since real catalogs won't have a matching illustration for every SKU.
+
+  Accepts:
+    image:        image object (product.featured_image, variant.image, etc). Optional.
+    alt:          string, required — falls back to a generic label if blank
+    sizes:        sizes attribute string, e.g. "(min-width: 860px) 25vw, 50vw"
+    class:        optional extra class string on the <img>/<svg>
+    widths:       optional array of widths to generate, defaults below
+{%- endcomment -%}
+
+{%- liquid
+  assign widths = widths | default: '165,220,330,440,660,880'
+  assign alt_text = alt | default: 'Purelane product'
+-%}
+
+{%- if image -%}
+  {{
+    image
+    | image_url: width: 1600
+    | image_tag:
+      loading: 'lazy',
+      widths: widths,
+      sizes: sizes,
+      alt: alt_text,
+      class: class,
+      width: image.width,
+      height: image.height
+  }}
+{%- else -%}
+  {%- comment -%} No image on this variant/product: render the neutral placeholder mark instead of a broken <img>. {%- endcomment -%}
+  <span class="pimg-placeholder {{ class }}" role="img" aria-label="{{ alt_text }}">
+    {%- render 'icon-leaf', class: 'placeholder-mark' -%}
+  </span>
+{%- endif -%}
