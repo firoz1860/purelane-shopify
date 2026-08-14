@@ -1,0 +1,63 @@
+{%- comment -%}
+  combo-card.liquid
+  Ported from .combo/.tray/.stack/.body in purelane-homepage.html.
+
+  Data note (flag this in your build notes to the reviewer): Shopify has no
+  native object for "a curated multi-product combo sold at a special flat
+  price." Two honest ways to solve it in production:
+    1. A real Shopify Bundles / Combined Listings app, which gives you an
+       actual sellable bundle product with its own variant + inventory.
+    2. What this snippet does for the assignment: a block-based section
+       where the merchant picks up to 3 products via a product-list setting
+       and types the flat bundle price themselves. Clicking "Shop bundle"
+       adds each underlying product to the cart individually.
+  Option 2 is a stopgap, not a real bundle SKU — say so explicitly in your
+  submission notes rather than presenting it as solved.
+
+  Accepts:
+    products:       array of product objects (up to 3), required
+    title:          string, required
+    description:    string
+    price:          money-formatted string (already formatted, from a
+                     number-type setting run through | money)
+    compare_price:  money-formatted string, optional
+    savings_label:  string, e.g. "Save ₹398"
+    flag:           string, e.g. "Most popular", optional
+    featured:       bool — applies the .hero-combo highlight border
+{%- endcomment -%}
+
+<article class="glass combo{% if featured %} hero-combo{% endif %}">
+  <div class="tray">
+    {%- if savings_label != blank -%}<span class="save">{{ savings_label }}</span>{%- endif -%}
+    {%- if flag != blank -%}<span class="flag">{{ flag }}</span>{%- endif -%}
+    <div class="stack">
+      {%- for product in products limit: 3 -%}
+        <span class="it">
+          {%- render 'responsive-image',
+            image: product.featured_image,
+            alt: product.featured_image.alt | default: product.title,
+            sizes: '120px',
+            class: 'pimg'
+          -%}
+          <span>{{ product.title }}</span>
+        </span>
+        {%- unless forloop.last -%}<span class="plus" aria-hidden="true">+</span>{%- endunless -%}
+      {%- endfor -%}
+    </div>
+  </div>
+  <div class="body">
+    <h3>{{ title }}</h3>
+    <div class="cnt">{{ products.size }} {{ 'sections.combos.products' | t }}</div>
+    {%- if description != blank -%}<p class="inc">{{ description }}</p>{%- endif -%}
+    <div class="prow">
+      <strong>{{ price }}</strong>
+      {%- if compare_price != blank -%}<s>{{ compare_price }}</s>{%- endif -%}
+      {%- if savings_label != blank -%}<em>{{ savings_label }}</em>{%- endif -%}
+    </div>
+    <div class="fine">{{ 'sections.combos.fine_print' | t }}</div>
+    <a class="btn {% if featured %}btn-primary{% else %}btn-ghost{% endif %}" href="#bundles">
+      {{ 'sections.combos.cta' | t }}
+      {%- render 'icon-arrow' -%}
+    </a>
+  </div>
+</article>
